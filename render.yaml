@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: augment-chess-v79
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: python -m py_compile server.py world76.py
+    startCommand: python server.py
+    healthCheckPath: /api/health
+    envVars:
+      - key: AC_HOST
+        value: 0.0.0.0
+      - key: AC_SECURE_COOKIE
+        value: "1"
